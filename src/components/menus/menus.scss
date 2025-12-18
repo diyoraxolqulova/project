@@ -1,0 +1,192 @@
+.menu-section {
+  font-family: Arial, sans-serif;
+
+  .hero {
+    background-image: url('https://i.pinimg.com/1200x/b1/0d/17/b10d17e635cf27b8d9e566c1515fee46.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    height: 300px;
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); // har qatorda 4 ta kartochka
+    gap: 20px;
+    padding: 25px 20px;
+    justify-items: center;
+    width: 100%;
+    max-width: 1200px; // <<< katta ekranlarda cho‘zilmasligi uchun limit
+    margin: 0 auto;    // <<< gridni markazga joylashtiradi
+
+    .menu-card {
+      width: 100%;
+      max-width: 300px; // <<< kartalar cho‘zilmasligi uchun
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border-radius: 12px;
+      transition: transform 0.5s;
+
+      img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-radius: 12px;
+      }
+
+      .overlay {
+        position: absolute;
+        bottom: -100%;
+        left: 0;
+        width: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 10px;
+        text-align: center;
+        border-radius: 0 0 12px 12px;
+        transition: bottom 0.3s ease, opacity 0.3s;
+        opacity: 0;
+
+        h3 {
+          margin: 0;
+          font-size: 14px;
+        }
+
+        p {
+          margin: 5px 0;
+          font-size: 13px;
+        }
+
+        button {
+          margin-top: 6px;
+          padding: 6px 12px;
+          font-size: 12px;
+          border: none;
+          border-radius: 6px;
+          background-color: coral;
+          color: white;
+          cursor: pointer;
+          transition: background-color 0.2s;
+
+          &:hover {
+            background-color: darkorange;
+          }
+        }
+      }
+
+      &:hover {
+        img {
+          transform: scale(1.1);
+          transition: transform 1s;
+        }
+
+        .overlay {
+          bottom: 0;
+          opacity: 1;
+        }
+      }
+    }
+  }
+
+  .order-popup {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    .order-content {
+      background-color: white;
+      padding: 25px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 400px;
+
+      h2 {
+        margin-bottom: 15px;
+        text-align: center;
+      }
+
+      form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      input {
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+      }
+
+      .buttons {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 10px;
+
+        button {
+          padding: 8px 14px;
+          border-radius: 6px;
+          border: none;
+          cursor: pointer;
+          font-size: 14px;
+        }
+
+        button[type="submit"] {
+          background-color: coral;
+          color: white;
+        }
+
+        button[type="button"] {
+          background-color: #ccc;
+        }
+      }
+    }
+  }
+
+  /* ===== TV ekranlar uchun ===== */
+  @media (min-width: 1600px) {
+    .menu-grid {
+      max-width: 1400px; // grid cho‘zilmasligi
+      grid-template-columns: repeat(4, 1fr); // har doim 4 kartochka bir qatorda
+    }
+
+    .menu-card {
+      max-width: 300px; // kartalar cheklangan
+    }
+  }
+
+  /* ===== Tablet ===== */
+  @media (max-width: 1024px) {
+    .menu-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ===== Mobil ===== */
+  @media (max-width: 768px) {
+    .menu-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu-card img {
+      height: 170px;
+    }
+  }
+}
